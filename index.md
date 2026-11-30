@@ -6,6 +6,18 @@ doc_name: "Terminal Calypso Crypto Symmetric API"
 latest_stable: "0.2.0"
 latest_stable_path: "latest-stable/"
 versions:
+  - version: "0.2.0-SNAPSHOT"
+    status: snapshot
+    files:
+      diagram:
+        name: "261028-SP-CNATerminalAPI-CalypsoCryptoSymmetric_v0.2.0-SNAPSHOT-class-diagram.svg"
+        size: "43 kB"
+      html:
+        name: "261028-SP-CNATerminalAPI-CalypsoCryptoSymmetric_v0.2.0-SNAPSHOT.html"
+        size: "1.4 MB"
+      pdf:
+        name: "261028-SP-CNATerminalAPI-CalypsoCryptoSymmetric_v0.2.0-SNAPSHOT.pdf"
+        size: "967 kB"
   - version: "0.2.0"
     status: stable
     files:
