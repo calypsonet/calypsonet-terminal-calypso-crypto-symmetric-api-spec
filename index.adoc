@@ -229,6 +229,9 @@ Type names follow `UpperCamelCase`; operation, parameter and enumeration-member 
 SPI types are suffixed with `Spi`. Names defined by this specification are reproduced as-is in the UML class
 diagram (<<sec_class_diagram>>), which provides a visual representation of the specification.
 
+A name denoting a Boolean states a predicate, never a noun: `is...` for a state or a quality of the subject,
+`has...` for the presence of something, and `should...` for an instruction given to the implementation.
+
 ==== Data types
 
 The following type names, whose notation is inspired by the Kotlin language, are used in operation signatures
@@ -513,7 +516,7 @@ include::uml/class-diagram.puml[Terminal Calypso Crypto Symmetric API class diag
 | Signature
 | `createCardTransactionManager(` +
 `{nbsp}{nbsp}{nbsp}{nbsp}cardKeyDiversifier: ByteArray,` +
-`{nbsp}{nbsp}{nbsp}{nbsp}useExtendedMode: Boolean,` +
+`{nbsp}{nbsp}{nbsp}{nbsp}shouldUseExtendedMode: Boolean,` +
 `{nbsp}{nbsp}{nbsp}{nbsp}exchangedApdus: MutableList<ByteArray>` +
 `) -> SymmetricCryptoCardTransactionManagerSpi`
 | Since          | 0.1
@@ -522,9 +525,12 @@ include::uml/class-diagram.puml[Terminal Calypso Crypto Symmetric API class diag
 the cryptographic primitives that a Calypso card transaction requires when using symmetric keys, initialised with
 the supplied card key diversifier and mode. Implemented by the crypto module.
 | Parameters
-| `cardKeyDiversifier`   -- the card key diversifier to use for the coming cryptographic computations. +
-  `useExtendedMode`      -- a flag requesting the extended mode, if supported by the crypto service. +
-  `exchangedApdus` -- the list to which the crypto module appends the APDU commands and responses it exchanges.
+| `cardKeyDiversifier`    -- the card key diversifier to use for the coming cryptographic computations. +
+  `shouldUseExtendedMode` -- `true` to initialize the manager in *extended* mode, `false` for the regular
+  mode. Support for the extended mode MUST be established before it is requested, which
+  <<op_SymmetricCryptoCardTransactionManagerFactorySpi_isExtendedModeSupported,`isExtendedModeSupported`>>
+  answers. +
+  `exchangedApdus`        -- the list to which the crypto module appends the APDU commands and responses it exchanges.
 | Returns        | A <<type_SymmetricCryptoCardTransactionManagerSpi,`SymmetricCryptoCardTransactionManagerSpi`>>.
 | Pre-conditions | *Argument* -- every parameter is non-`null`. +
   *State* -- the extended mode is supported whenever it is requested.
