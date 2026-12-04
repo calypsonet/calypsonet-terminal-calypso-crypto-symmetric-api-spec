@@ -4422,7 +4422,7 @@ ET
 BT
 84.24 270.059 Td
 /F5.0 9 Tf
-<476574204d617820436172642041504455204c656e67746820537570706f72746564> Tj
+<476574204d617820537570706f7274656420436172642041504455204c656e677468> Tj
 ET
 
 0.0 0.0 0.0 SCN
@@ -24247,13 +24247,13 @@ B
 Q
 Q
 q
-0.0 0.0 0.0 scn
+0.0 0.0 1.0 scn
 0.9411918918918916 Tc
 
 BT
 113.96 440.8146 Td
 /F1.0 14 Tf
-[<6765744d617843617264417064754c656e677468537570706f72> -40 <746564282920ac20496e74>] TJ
+[<6765744d6178537570706f72> -40 <74656443617264417064754c656e677468282920ac20496e74>] TJ
 ET
 
 Q
@@ -30650,7 +30650,7 @@ ET
 BT
 48.24 410.4065 Td
 /F2.0 10.5 Tf
-<476574204d617820436172642041504455204c656e67746820537570706f72746564> Tj
+<476574204d617820537570706f7274656420436172642041504455204c656e677468> Tj
 ET
 
 0.0 0.0 0.0 SCN
@@ -30767,7 +30767,7 @@ f
 BT
 134.373 384.66907 Td
 /F6.0 8 Tf
-<6765744d617843617264417064754c656e677468537570706f72746564282920> Tj
+<6765744d6178537570706f7274656443617264417064754c656e677468282920> Tj
 /F6.1 8 Tf
 <2220> Tj
 /F6.0 8 Tf
@@ -32540,8 +32540,8 @@ endobj
 [112 0 R /XYZ 0 425.3705 null]
 endobj
 119 0 obj
-<< /Limits [(op_SymmetricCryptoCardTransactionManagerFactorySpi_getMaxCardApduLengthSupported) (op_SymmetricCryptoCardTransactionManagerSpi_generateCipheredCardKey)]
-/Names [(op_SymmetricCryptoCardTransactionManagerFactorySpi_getMaxCardApduLengthSupported) 118 0 R (op_SymmetricCryptoCardTransactionManagerFactorySpi_isExtendedModeSupported) 120 0 R (op_SymmetricCryptoCardTransactionManagerFactorySpi_preInitTerminalSessionContext) 121 0 R (op_SymmetricCryptoCardTransactionManagerSpi_activateEncryption) 128 0 R (op_SymmetricCryptoCardTransactionManagerSpi_cipherPinForModification) 131 0 R (op_SymmetricCryptoCardTransactionManagerSpi_cipherPinForPresentation) 136 0 R (op_SymmetricCryptoCardTransactionManagerSpi_computeSvCommandSecurityData) 139 0 R (op_SymmetricCryptoCardTransactionManagerSpi_deactivateEncryption) 143 0 R (op_SymmetricCryptoCardTransactionManagerSpi_finalizeTerminalSessionMac) 148 0 R (op_SymmetricCryptoCardTransactionManagerSpi_generateCipheredCardKey) 151 0 R]
+<< /Limits [(op_SymmetricCryptoCardTransactionManagerFactorySpi_getMaxSupportedCardApduLength) (op_SymmetricCryptoCardTransactionManagerSpi_generateCipheredCardKey)]
+/Names [(op_SymmetricCryptoCardTransactionManagerFactorySpi_getMaxSupportedCardApduLength) 118 0 R (op_SymmetricCryptoCardTransactionManagerFactorySpi_isExtendedModeSupported) 120 0 R (op_SymmetricCryptoCardTransactionManagerFactorySpi_preInitTerminalSessionContext) 121 0 R (op_SymmetricCryptoCardTransactionManagerSpi_activateEncryption) 128 0 R (op_SymmetricCryptoCardTransactionManagerSpi_cipherPinForModification) 131 0 R (op_SymmetricCryptoCardTransactionManagerSpi_cipherPinForPresentation) 136 0 R (op_SymmetricCryptoCardTransactionManagerSpi_computeSvCommandSecurityData) 139 0 R (op_SymmetricCryptoCardTransactionManagerSpi_deactivateEncryption) 143 0 R (op_SymmetricCryptoCardTransactionManagerSpi_finalizeTerminalSessionMac) 148 0 R (op_SymmetricCryptoCardTransactionManagerSpi_generateCipheredCardKey) 151 0 R]
 >>
 endobj
 120 0 obj
@@ -48402,7 +48402,7 @@ endobj
 endobj
 246 0 obj
 << /Border [0 0 0]
-/Dest (op_SymmetricCryptoCardTransactionManagerFactorySpi_getMaxCardApduLengthSupported)
+/Dest (op_SymmetricCryptoCardTransactionManagerFactorySpi_getMaxSupportedCardApduLength)
 /Subtype /Link
 /Rect [84.24 267.8 262.107 278.771]
 /Type /Annot
@@ -48410,7 +48410,7 @@ endobj
 endobj
 247 0 obj
 << /Border [0 0 0]
-/Dest (op_SymmetricCryptoCardTransactionManagerFactorySpi_getMaxCardApduLengthSupported)
+/Dest (op_SymmetricCryptoCardTransactionManagerFactorySpi_getMaxSupportedCardApduLength)
 /Subtype /Link
 /Rect [537.842 267.8 547.04 278.771]
 /Type /Annot
@@ -49042,7 +49042,7 @@ endobj
 >>
 endobj
 322 0 obj
-<< /Title <feff0047006500740020004d0061007800200043006100720064002000410050004400550020004c0065006e00670074006800200053007500700070006f0072007400650064>
+<< /Title <feff0047006500740020004d0061007800200053007500700070006f007200740065006400200043006100720064002000410050004400550020004c0065006e006700740068>
 /Parent 320 0 R
 /Count 0
 /Next 323 0 R
