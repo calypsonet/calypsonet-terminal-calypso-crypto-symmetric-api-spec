@@ -80,7 +80,7 @@ package "calypso.crypto.symmetric" as api {
     package spi {
         interface SymmetricCryptoCardTransactionManagerFactorySpi <<red>> {
             +isExtendedModeSupported() → Boolean
-            +getMaxCardApduLengthSupported() → Int
+            +<color:blue>getMaxSupportedCardApduLength() → Int
 
             +preInitTerminalSessionContext() → Unit
             {method} <size:10><color:#7F8C8D>    ⚠ errors: SymmetricCrypto, SymmetricCryptoIO</color></size>

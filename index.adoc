@@ -537,12 +537,12 @@ the supplied card key diversifier and mode. Implemented by the crypto module.
 | Errors         | None.
 |===
 
-[[op_SymmetricCryptoCardTransactionManagerFactorySpi_getMaxCardApduLengthSupported]]
-===== Get Max Card APDU Length Supported
+[[op_SymmetricCryptoCardTransactionManagerFactorySpi_getMaxSupportedCardApduLength]]
+===== Get Max Supported Card APDU Length
 
 [cols="^.^1h,.^5", grid=rows, frame=all]
 |===
-| Signature      | `getMaxCardApduLengthSupported() -> Int`
+| Signature      | `getMaxSupportedCardApduLength() -> Int`
 | Since          | 0.1
 | Description    | Returns the maximum card APDU length supported by the crypto module.
 | Returns        | A positive `Int`.
