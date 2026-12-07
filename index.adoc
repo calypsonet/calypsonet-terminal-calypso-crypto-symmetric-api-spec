@@ -285,6 +285,24 @@ The *Purpose* row states, in one or two sentences, the responsibility of the typ
 obtained. It is meant to be scanned, not read: any content that requires structure or depth -- rules, lists,
 notes, value tables or examples -- is placed as prose below the table.
 
+==== Property tables
+
+The properties of a type -- its members read without an argument -- are gathered in a single table, whose
+columns are:
+
+[cols="^.^1h,.^5", grid=rows, frame=all]
+|===
+| Name        | The property's normalized name.
+| Type        | The property's data type.
+| Default     | The value the property takes when the application leaves it unset. Present only for a *Data* type, whose properties are set by the application when it builds the instance.
+| Since       | The version of the API in which the property was introduced.
+| Description | A normative description of the value the property reads.
+|===
+
+A property has neither parameter nor pre-condition, and raises no error: reading it is always legitimate, and
+the absence of a value is carried by the type, a nullable property reading `null`. An accessor that cannot
+answer under those terms is an operation, and is described by an operation table.
+
 ==== Operation tables
 
 Each operation defined in this document is described by a table of the form:
@@ -305,7 +323,11 @@ Each operation defined in this document is described by a table of the form:
 
 Within a `===` section, types are presented in the alphabetical order of their names.
 
-Within a type, the order follows the form of the presentation:
+Within a type, the blocks follow one another in this order: the identity table, the prose that extends it, the
+properties, then the operations. The prose states what the type is and how an instance is obtained, which the
+reader needs before the list of members.
+
+The order within each block follows the form of the presentation:
 
 * *properties* are presented in a single table, in the order of the UML class diagram
   (<<sec_class_diagram>>), grouped by subject. A table is read as a whole, so the grouping is what informs the
@@ -532,6 +554,21 @@ include::uml/class-diagram.puml[Terminal Calypso Crypto Symmetric API class diag
 | Purpose    | Factory of <<type_SymmetricCryptoCardTransactionManagerSpi,`SymmetricCryptoCardTransactionManagerSpi`>>. Implemented by the crypto module.
 |===
 
+[cols="^.^1,^.^1,^.^1,.^5", options="header"]
+|===
+| Name | Type | Since | Description
+
+| [[prop_SymmetricCryptoCardTransactionManagerFactorySpi_isExtendedModeSupported]] `isExtendedModeSupported`
+| `Boolean`
+| 0.2
+| Indicates whether the *extended* mode is supported by the crypto module.
+
+| [[prop_SymmetricCryptoCardTransactionManagerFactorySpi_maxSupportedCardApduLength]] `maxSupportedCardApduLength`
+| `Int`
+| 0.2
+| Maximum card APDU length supported by the crypto module: a positive `Int`.
+|===
+
 [[op_SymmetricCryptoCardTransactionManagerFactorySpi_createCardTransactionManager]]
 ===== Create Card Transaction Manager
 
@@ -552,38 +589,12 @@ the supplied card key diversifier and mode. Implemented by the crypto module.
 | `cardKeyDiversifier`    -- the card key diversifier to use for the coming cryptographic computations. +
   `shouldUseExtendedMode` -- `true` to initialize the manager in *extended* mode, `false` for the regular
   mode. Support for the extended mode MUST be established before it is requested, which
-  <<op_SymmetricCryptoCardTransactionManagerFactorySpi_isExtendedModeSupported,`isExtendedModeSupported`>>
+  <<prop_SymmetricCryptoCardTransactionManagerFactorySpi_isExtendedModeSupported,`isExtendedModeSupported`>>
   answers. +
   `exchangedApdus`        -- the list to which the crypto module appends the APDU commands and responses it exchanges.
 | Returns        | A <<type_SymmetricCryptoCardTransactionManagerSpi,`SymmetricCryptoCardTransactionManagerSpi`>>.
 | Pre-conditions | *Argument* -- every parameter is non-`null`. +
   *State* -- the extended mode is supported whenever it is requested.
-| Errors         | None.
-|===
-
-[[op_SymmetricCryptoCardTransactionManagerFactorySpi_getMaxSupportedCardApduLength]]
-===== Get Max Supported Card APDU Length
-
-[cols="^.^1h,.^5", grid=rows, frame=all]
-|===
-| Signature      | `getMaxSupportedCardApduLength() -> Int`
-| Since          | 0.1
-| Description    | Returns the maximum card APDU length supported by the crypto module.
-| Returns        | A positive `Int`.
-| Pre-conditions | None.
-| Errors         | None.
-|===
-
-[[op_SymmetricCryptoCardTransactionManagerFactorySpi_isExtendedModeSupported]]
-===== Is Extended Mode Supported
-
-[cols="^.^1h,.^5", grid=rows, frame=all]
-|===
-| Signature      | `isExtendedModeSupported() -> Boolean`
-| Since          | 0.1
-| Description    | Indicates whether the *extended* mode is supported by the crypto module.
-| Returns        | `true` if the extended mode is supported, `false` otherwise.
-| Pre-conditions | None.
 | Errors         | None.
 |===
 
