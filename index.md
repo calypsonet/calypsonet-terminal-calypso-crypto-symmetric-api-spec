@@ -11,13 +11,13 @@ versions:
     files:
       diagram:
         name: "261028-SP-CNATerminalAPI-CalypsoCryptoSymmetric_v0.2.0-SNAPSHOT-class-diagram.svg"
-        size: "44 kB"
+        size: "43 kB"
       html:
         name: "261028-SP-CNATerminalAPI-CalypsoCryptoSymmetric_v0.2.0-SNAPSHOT.html"
         size: "1.4 MB"
       pdf:
         name: "261028-SP-CNATerminalAPI-CalypsoCryptoSymmetric_v0.2.0-SNAPSHOT.pdf"
-        size: "1001 kB"
+        size: "1002 kB"
   - version: "0.2.0"
     status: stable
     files:
