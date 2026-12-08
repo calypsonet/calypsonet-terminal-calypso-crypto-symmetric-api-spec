@@ -98,7 +98,7 @@ include::assets/layout/_colophon.adoc[]
 [abstract]
 == Abstract
 
-This document is the official technical specification of the **{doc-name}** standardised
+This document is the official technical specification of the **{doc-name}** standardized
 by the **{organization}** (CNA).
 It defines, in a language-agnostic way (using a notation inspired by the Kotlin language), the interfaces,
 classes, enumerations, errors, structural relationships and behavioural requirements that any conforming
@@ -171,7 +171,7 @@ acceptable.
 
 The contract covers:
 
-* the lifecycle of a Calypso secure session (initialisation, digest update, finalisation, mutual authentication),
+* the lifecycle of a Calypso secure session (initialization, digest update, finalization, mutual authentication),
 * the encryption/decryption of session data,
 * the computation of the security data exchanged during Stored Value (SV) operations,
 * the ciphering of PIN values for presentation or modification,
@@ -237,7 +237,7 @@ that the product or the application declares, while `...Available` states that t
 the present context.
 
 An accessor names what it gives, and never carries a `get` prefix: a parameterless one is a property, and a
-parameterised one is an operation whose name states what it returns. An operation that is not an accessor
+parameterized one is an operation whose name states what it returns. An operation that is not an accessor
 names its act.
 
 An SPI type of a public API carries no `Spi` suffix: its namespace and its name already state the role. The
@@ -340,7 +340,7 @@ Each operation defined in this document is described by a table of the form:
 |===
 | Signature      | The operation's signature.
 | Since          | The version of the API in which the operation was introduced.
-| Description    | A normative description of the operation's behaviour.
+| Description    | A normative description of the operation's behavior.
 | Parameters     | A description of each input parameter.
 | Returns        | A description of the returned value, if any.
 | Pre-conditions | The conditions the caller MUST satisfy before invoking the operation, each prefixed by its nature.
@@ -392,10 +392,10 @@ not restated for each operation:
 
 Unless explicitly stated otherwise, the stateful types defined by this specification are *not* thread-safe. A
 given instance MUST be accessed from a single thread at a time; concurrent use of the same instance without
-external synchronisation results in undefined behaviour. Distinct instances MAY be used concurrently.
+external synchronization results in undefined behavior. Distinct instances MAY be used concurrently.
 
-Handing an instance or a value to another thread MUST be synchronised in its own right, whether or not what is
-handed over is stateful: without that synchronisation, the second thread may observe only part of what the
+Handing an instance or a value to another thread MUST be synchronized in its own right, whether or not what is
+handed over is stateful: without that synchronization, the second thread may observe only part of what the
 first wrote. A value a *Data* type owns is no exception: that no party modifies it does not make its bytes
 visible to a thread that did not write them.
 
@@ -406,7 +406,7 @@ under the `Mutable` exception of *Value ownership*. They MUST then be used from 
 These rules bind the caller's threads. Where this specification states that an activity of the implementation
 runs on a thread of its own -- the monitoring job of an observable reader, which the *Terminal Reader API*
 defines and which may detect a card removal while card processing runs on another thread -- the implementation
-MUST synchronise what that activity touches. It MUST likewise synchronise any link it creates between two
+MUST synchronize what that activity touches. It MUST likewise synchronize any link it creates between two
 instances where this specification states none.
 
 === References and Resources
@@ -481,7 +481,7 @@ is backward-compatible per that API's evolution policy.
 | SAM  | Secure Application Module
 | SPI  | Service Provider Interface
 | SV   | Stored Value
-| UML  | Unified Modelling Language
+| UML  | Unified Modeling Language
 |===
 
 // =============================================================================
@@ -632,7 +632,7 @@ include::uml/class-diagram.puml[Terminal Calypso Crypto Symmetric API class diag
 | Since          | 0.1
 | Description
 | Creates a <<type_SymmetricCryptoCardTransactionManagerSpi,`SymmetricCryptoCardTransactionManagerSpi`>> providing
-the cryptographic primitives that a Calypso card transaction requires when using symmetric keys, initialised with
+the cryptographic primitives that a Calypso card transaction requires when using symmetric keys, initialized with
 the supplied card key diversifier and mode. Implemented by the crypto module.
 | Parameters
 | `cardKeyDiversifier`    -- the card key diversifier to use for the coming cryptographic computations. +
@@ -802,7 +802,7 @@ Every operation MUST raise either `SymmetricCrypto` (internal error) or `Symmetr
 |===
 | Signature      | `finalizeTerminalSessionMac() -> ByteArray`
 | Since          | 0.1
-| Description    | Finalises the digest computation and returns the terminal part of the session MAC.
+| Description    | Finalizes the digest computation and returns the terminal part of the session MAC.
 | Returns        | A non-empty `ByteArray` containing the terminal session MAC.
 | Pre-conditions | None.
 | Errors
@@ -860,7 +860,7 @@ Every operation MUST raise either `SymmetricCrypto` (internal error) or `Symmetr
 |===
 | Signature      | `initTerminalSecureSessionContext() -> ByteArray`
 | Since          | 0.1
-| Description    | Initialises the crypto module context for operating a *Secure Session* with a card and returns the terminal challenge.
+| Description    | Initializes the crypto module context for operating a *Secure Session* with a card and returns the terminal challenge.
 | Returns        | The non-empty terminal challenge.
 | Pre-conditions | None.
 | Errors
@@ -880,7 +880,7 @@ Every operation MUST raise either `SymmetricCrypto` (internal error) or `Symmetr
 `{nbsp}{nbsp}{nbsp}{nbsp}kvc: Byte` +
 `) -> Unit`
 | Since          | 0.1
-| Description    | Stores the data needed to initialise the session MAC computation for a *Secure Session*.
+| Description    | Stores the data needed to initialize the session MAC computation for a *Secure Session*.
 | Parameters
 | `openSecureSessionDataOut` -- the data out from the card *Open Secure Session* command. +
   `kif` -- the card KIF. +
@@ -898,7 +898,7 @@ Every operation MUST raise either `SymmetricCrypto` (internal error) or `Symmetr
 |===
 | Signature      | `isCardSessionMacValid(cardSessionMac: ByteArray) -> Boolean`
 | Since          | 0.1
-| Description    | Verifies the card part of the session MAC, finalising the mutual authentication process.
+| Description    | Verifies the card part of the session MAC, finalizing the mutual authentication process.
 | Parameters     | `cardSessionMac` -- a `ByteArray` containing the card session MAC.
 | Returns        | `true` if the card session MAC is validated, `false` otherwise.
 | Pre-conditions | *Argument* -- every parameter is non-`null`.
@@ -930,7 +930,7 @@ Every operation MUST raise either `SymmetricCrypto` (internal error) or `Symmetr
 |===
 | Signature      | `synchronize() -> Unit`
 | Since          | 0.1
-| Description    | Synchronises data of the associated card transaction crypto extension if needed.
+| Description    | Synchronizes data of the associated card transaction crypto extension if needed.
 | Pre-conditions | None.
 | Errors
 | <<type_SymmetricCrypto,`SymmetricCrypto`>> -- if an internal error occurred. +
