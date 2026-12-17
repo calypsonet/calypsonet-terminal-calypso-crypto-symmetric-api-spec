@@ -83,45 +83,45 @@ package "calypso.crypto.symmetric" as api {
             +<color:blue>val maxSupportedCardApduLength: Int
 
             +preInitTerminalSessionContext() → Unit
-            {method} <size:10><color:#7F8C8D>    ⚠ errors: SymmetricCrypto, SymmetricCryptoIO</color></size>
+            {method} <size:10><color:#7F8C8D>    ⚠ errors: InternalSymmetricCrypto, InternalSymmetricCryptoCommunication</color></size>
     
             +createCardTransactionManager(cardKeyDiversifier: ByteArray, shouldUseExtendedMode: Boolean, <color:blue>exchangedApdus: MutableList<ByteArray></color>) → SymmetricCryptoCardTransactionManagerSpi
         }
         interface SymmetricCryptoCardTransactionManagerSpi <<red>> {
             +initTerminalSecureSessionContext() → ByteArray
-            {method} <size:10><color:#7F8C8D>    ⚠ errors: SymmetricCrypto, SymmetricCryptoIO</color></size>
+            {method} <size:10><color:#7F8C8D>    ⚠ errors: InternalSymmetricCrypto, InternalSymmetricCryptoCommunication</color></size>
             +initTerminalSessionMac(openSecureSessionDataOut: ByteArray, kif: Byte, kvc: Byte) → Unit
-            {method} <size:10><color:#7F8C8D>    ⚠ errors: SymmetricCrypto, SymmetricCryptoIO</color></size>
+            {method} <size:10><color:#7F8C8D>    ⚠ errors: InternalSymmetricCrypto, InternalSymmetricCryptoCommunication</color></size>
             +updateTerminalSessionMac(cardApdu: ByteArray) → ByteArray?
-            {method} <size:10><color:#7F8C8D>    ⚠ errors: SymmetricCrypto, SymmetricCryptoIO</color></size>
+            {method} <size:10><color:#7F8C8D>    ⚠ errors: InternalSymmetricCrypto, InternalSymmetricCryptoCommunication</color></size>
             +finalizeTerminalSessionMac() → ByteArray
-            {method} <size:10><color:#7F8C8D>    ⚠ errors: SymmetricCrypto, SymmetricCryptoIO</color></size>
+            {method} <size:10><color:#7F8C8D>    ⚠ errors: InternalSymmetricCrypto, InternalSymmetricCryptoCommunication</color></size>
     
             +generateTerminalSessionMac() → ByteArray
-            {method} <size:10><color:#7F8C8D>    ⚠ errors: SymmetricCrypto, SymmetricCryptoIO</color></size>
+            {method} <size:10><color:#7F8C8D>    ⚠ errors: InternalSymmetricCrypto, InternalSymmetricCryptoCommunication</color></size>
     
             +activateEncryption() → Unit
-            {method} <size:10><color:#7F8C8D>    ⚠ errors: SymmetricCrypto, SymmetricCryptoIO</color></size>
+            {method} <size:10><color:#7F8C8D>    ⚠ errors: InternalSymmetricCrypto, InternalSymmetricCryptoCommunication</color></size>
             +deactivateEncryption() → Unit
-            {method} <size:10><color:#7F8C8D>    ⚠ errors: SymmetricCrypto, SymmetricCryptoIO</color></size>
+            {method} <size:10><color:#7F8C8D>    ⚠ errors: InternalSymmetricCrypto, InternalSymmetricCryptoCommunication</color></size>
     
             +isCardSessionMacValid(cardSessionMac: ByteArray) → Boolean
-            {method} <size:10><color:#7F8C8D>    ⚠ errors: SymmetricCrypto, SymmetricCryptoIO</color></size>
+            {method} <size:10><color:#7F8C8D>    ⚠ errors: InternalSymmetricCrypto, InternalSymmetricCryptoCommunication</color></size>
     
             +computeSvCommandSecurityData(<color:blue>svGetRequest: ByteArray, svGetResponse: ByteArray, svCommandPartialRequest: ByteArray</color>) → <color:blue>SvCommandSecurityData</color>
-            {method} <size:10><color:#7F8C8D>    ⚠ errors: SymmetricCrypto, SymmetricCryptoIO</color></size>
+            {method} <size:10><color:#7F8C8D>    ⚠ errors: InternalSymmetricCrypto, InternalSymmetricCryptoCommunication</color></size>
             +isCardSvMacValid(cardSvMac: ByteArray) → Boolean
-            {method} <size:10><color:#7F8C8D>    ⚠ errors: SymmetricCrypto, SymmetricCryptoIO</color></size>
+            {method} <size:10><color:#7F8C8D>    ⚠ errors: InternalSymmetricCrypto, InternalSymmetricCryptoCommunication</color></size>
     
             +cipherPinForPresentation(cardChallenge: ByteArray, pin: ByteArray, kif: Byte, kvc: Byte) → ByteArray
-            {method} <size:10><color:#7F8C8D>    ⚠ errors: SymmetricCrypto, SymmetricCryptoIO</color></size>
+            {method} <size:10><color:#7F8C8D>    ⚠ errors: InternalSymmetricCrypto, InternalSymmetricCryptoCommunication</color></size>
             +cipherPinForModification(cardChallenge: ByteArray, currentPin: ByteArray, newPin: ByteArray, kif: Byte, kvc: Byte) → ByteArray
-            {method} <size:10><color:#7F8C8D>    ⚠ errors: SymmetricCrypto, SymmetricCryptoIO</color></size>
+            {method} <size:10><color:#7F8C8D>    ⚠ errors: InternalSymmetricCrypto, InternalSymmetricCryptoCommunication</color></size>
             +generateCipheredCardKey(cardChallenge: ByteArray, issuerKeyKif: Byte, issuerKeyKvc: Byte, targetKeyKif: Byte, targetKeyKvc: Byte) → ByteArray
-            {method} <size:10><color:#7F8C8D>    ⚠ errors: SymmetricCrypto, SymmetricCryptoIO</color></size>
+            {method} <size:10><color:#7F8C8D>    ⚠ errors: InternalSymmetricCrypto, InternalSymmetricCryptoCommunication</color></size>
 
             +synchronize() → Unit
-            {method} <size:10><color:#7F8C8D>    ⚠ errors: SymmetricCrypto, SymmetricCryptoIO</color></size>
+            {method} <size:10><color:#7F8C8D>    ⚠ errors: InternalSymmetricCrypto, InternalSymmetricCryptoCommunication</color></size>
         }
         class "<color:blue>SvCommandSecurityData" as SvCommandSecurityData <<data>> <<green>> {
             +val serialNumber: ByteArray
@@ -130,7 +130,7 @@ package "calypso.crypto.symmetric" as api {
             +val terminalSvMac: ByteArray
         }
     }
-    exception "SymmetricCrypto\nSymmetricCryptoIO" as errors <<error>> <<green>> {
+    exception "InternalSymmetricCrypto\nInternalSymmetricCryptoCommunication" as errors <<error>> <<green>> {
         +val message: String
         +val cause: Any?
     }

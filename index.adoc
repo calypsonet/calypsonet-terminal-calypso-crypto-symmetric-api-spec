@@ -101,7 +101,7 @@ include::assets/layout/_colophon.adoc[]
 This document is the official technical specification of the **{doc-name}** standardized
 by the **{organization}** (CNA).
 It defines, in a language-agnostic way (using a notation inspired by the Kotlin language), the interfaces,
-classes, enumerations, errors, structural relationships and behavioural requirements that any conforming
+classes, enumerations, errors, structural relationships and behavioral requirements that any conforming
 implementation of the {doc-name} MUST satisfy.
 
 The {doc-name} is part of the broader CNA *Terminal API* family. It is the SPI through which the *Terminal Calypso
@@ -177,6 +177,10 @@ The contract covers:
 * the ciphering of PIN values for presentation or modification,
 * the generation of ciphered key blocks for card key loading.
 
+The API is *internal*: terminal applications MUST NOT use it directly. It is the contract that allows Calypso
+transaction managers and symmetric-key crypto modules written by independent vendors to interoperate; an
+application reaches it only through the crypto module it instantiates.
+
 === Scope
 
 This specification covers:
@@ -226,10 +230,13 @@ order to avoid ambiguity.
 
 === Document Conventions
 
+This document, including its diagrams, is written in American English.
+
 ==== Naming
 
 Type names follow `UpperCamelCase`; operation, parameter and enumeration-member names follow `lowerCamelCase`.
-Names defined by this specification are reproduced as-is in the UML class diagram (<<sec_class_diagram>>).
+Names defined by this specification are reproduced as-is in the UML class diagram (<<sec_class_diagram>>). An
+acronym is written as an ordinary word, capitalized on its first letter only.
 
 A name denoting a Boolean states a predicate, never a noun: `is...` for a state or a quality of the subject,
 `has...` for the presence of something, and `should...` for an instruction given to the implementation.
@@ -241,6 +248,12 @@ the present context.
 An accessor names what it gives, and never carries a `get` prefix: a parameterless one is a property, and a
 parameterized one is an operation whose name states what it returns. An operation that is not an accessor
 names its act.
+
+An error names the condition it reports, never the act that produced it, and carries no category word: neither
+`Error`, nor `Failure`, nor `Exception`. The condition may be stated as a defect, as the thing that gave way,
+or as a predicate on its subject; a language binding appends the suffix that language expects. An error that a
+terminal application never handles carries the `Internal` prefix; where it reports the same condition as an
+error of a public API, the rest of its name is that error's name.
 
 An SPI type of a public API carries no `Spi` suffix: its namespace and its name already state the role. The
 suffix is reserved for the internal and contract APIs, where it distinguishes the side one implements from
@@ -679,8 +692,8 @@ the supplied card key diversifier and mode. Implemented by the crypto module.
 | Description    | Retrieves and stores the terminal challenge in the crypto module image for later use.
 | Pre-conditions | None.
 | Errors
-| <<type_SymmetricCrypto,`SymmetricCrypto`>> -- if an internal error occurred. +
-  <<type_SymmetricCryptoIO,`SymmetricCryptoIO`>> -- if an IO error occurred when processing a command.
+| <<type_InternalSymmetricCrypto,`InternalSymmetricCrypto`>> -- if an internal error occurred. +
+  <<type_InternalSymmetricCryptoCommunication,`InternalSymmetricCryptoCommunication`>> -- if an IO error occurred when processing a command.
 |===
 
 [[type_SymmetricCryptoCardTransactionManagerSpi]]
@@ -695,7 +708,7 @@ the supplied card key diversifier and mode. Implemented by the crypto module.
 | Purpose    | Defines the cryptographic primitives required by a Calypso card transaction when using symmetric keys. An instance is obtained via <<op_SymmetricCryptoCardTransactionManagerFactorySpi_createCardTransactionManager,`SymmetricCryptoCardTransactionManagerFactorySpi.createCardTransactionManager`>>.
 |===
 
-Every operation MUST raise either `SymmetricCrypto` (internal error) or `SymmetricCryptoIO`
+Every operation MUST raise either `InternalSymmetricCrypto` (internal error) or `InternalSymmetricCryptoCommunication`
 (communication-level error) when the cryptographic computation cannot be completed.
 
 `finalizeTerminalSessionMac` and `isCardSessionMacValid` MUST be called only after every
@@ -711,8 +724,8 @@ Every operation MUST raise either `SymmetricCrypto` (internal error) or `Symmetr
 | Description    | Activates the encryption/decryption of the data sent/received during the secure session.
 | Pre-conditions | None.
 | Errors
-| <<type_SymmetricCrypto,`SymmetricCrypto`>> -- if an internal error occurred. +
-  <<type_SymmetricCryptoIO,`SymmetricCryptoIO`>> -- if an IO error occurred when processing a command.
+| <<type_InternalSymmetricCrypto,`InternalSymmetricCrypto`>> -- if an internal error occurred. +
+  <<type_InternalSymmetricCryptoCommunication,`InternalSymmetricCryptoCommunication`>> -- if an IO error occurred when processing a command.
 |===
 
 [[op_SymmetricCryptoCardTransactionManagerSpi_cipherPinForModification]]
@@ -742,8 +755,8 @@ Every operation MUST raise either `SymmetricCrypto` (internal error) or `Symmetr
 | Returns        | A non-empty `ByteArray` containing the encrypted data block to send to the card.
 | Pre-conditions | *Argument* -- every parameter is non-`null`.
 | Errors
-| <<type_SymmetricCrypto,`SymmetricCrypto`>> -- if an internal error occurred. +
-  <<type_SymmetricCryptoIO,`SymmetricCryptoIO`>> -- if an IO error occurred when processing a command.
+| <<type_InternalSymmetricCrypto,`InternalSymmetricCrypto`>> -- if an internal error occurred. +
+  <<type_InternalSymmetricCryptoCommunication,`InternalSymmetricCryptoCommunication`>> -- if an IO error occurred when processing a command.
 |===
 
 [[op_SymmetricCryptoCardTransactionManagerSpi_cipherPinForPresentation]]
@@ -771,8 +784,8 @@ Every operation MUST raise either `SymmetricCrypto` (internal error) or `Symmetr
 | Returns        | A non-empty `ByteArray` containing the encrypted data block to send to the card.
 | Pre-conditions | *Argument* -- every parameter is non-`null`.
 | Errors
-| <<type_SymmetricCrypto,`SymmetricCrypto`>> -- if an internal error occurred. +
-  <<type_SymmetricCryptoIO,`SymmetricCryptoIO`>> -- if an IO error occurred when processing a command.
+| <<type_InternalSymmetricCrypto,`InternalSymmetricCrypto`>> -- if an internal error occurred. +
+  <<type_InternalSymmetricCryptoCommunication,`InternalSymmetricCryptoCommunication`>> -- if an IO error occurred when processing a command.
 |===
 
 [[op_SymmetricCryptoCardTransactionManagerSpi_computeSvCommandSecurityData]]
@@ -798,8 +811,8 @@ Every operation MUST raise either `SymmetricCrypto` (internal error) or `Symmetr
 | Pre-conditions | *Argument* -- every parameter is non-`null`. +
   *Argument* -- every parameter is non-empty.
 | Errors
-| <<type_SymmetricCrypto,`SymmetricCrypto`>> -- if an internal error occurred. +
-  <<type_SymmetricCryptoIO,`SymmetricCryptoIO`>> -- if an IO error occurred when processing a command.
+| <<type_InternalSymmetricCrypto,`InternalSymmetricCrypto`>> -- if an internal error occurred. +
+  <<type_InternalSymmetricCryptoCommunication,`InternalSymmetricCryptoCommunication`>> -- if an IO error occurred when processing a command.
 |===
 
 [[op_SymmetricCryptoCardTransactionManagerSpi_deactivateEncryption]]
@@ -812,8 +825,8 @@ Every operation MUST raise either `SymmetricCrypto` (internal error) or `Symmetr
 | Description    | Deactivates the encryption/decryption of the data sent/received during the secure session.
 | Pre-conditions | None.
 | Errors
-| <<type_SymmetricCrypto,`SymmetricCrypto`>> -- if an internal error occurred. +
-  <<type_SymmetricCryptoIO,`SymmetricCryptoIO`>> -- if an IO error occurred when processing a command.
+| <<type_InternalSymmetricCrypto,`InternalSymmetricCrypto`>> -- if an internal error occurred. +
+  <<type_InternalSymmetricCryptoCommunication,`InternalSymmetricCryptoCommunication`>> -- if an IO error occurred when processing a command.
 |===
 
 [[op_SymmetricCryptoCardTransactionManagerSpi_finalizeTerminalSessionMac]]
@@ -827,8 +840,8 @@ Every operation MUST raise either `SymmetricCrypto` (internal error) or `Symmetr
 | Returns        | A non-empty `ByteArray` containing the terminal session MAC.
 | Pre-conditions | None.
 | Errors
-| <<type_SymmetricCrypto,`SymmetricCrypto`>> -- if an internal error occurred. +
-  <<type_SymmetricCryptoIO,`SymmetricCryptoIO`>> -- if an IO error occurred when processing a command.
+| <<type_InternalSymmetricCrypto,`InternalSymmetricCrypto`>> -- if an internal error occurred. +
+  <<type_InternalSymmetricCryptoCommunication,`InternalSymmetricCryptoCommunication`>> -- if an IO error occurred when processing a command.
 |===
 
 [[op_SymmetricCryptoCardTransactionManagerSpi_generateCipheredCardKey]]
@@ -855,8 +868,8 @@ Every operation MUST raise either `SymmetricCrypto` (internal error) or `Symmetr
 | Returns        | A non-empty `ByteArray` containing the encrypted data block to send to the card.
 | Pre-conditions | *Argument* -- every parameter is non-`null`.
 | Errors
-| <<type_SymmetricCrypto,`SymmetricCrypto`>> -- if an internal error occurred. +
-  <<type_SymmetricCryptoIO,`SymmetricCryptoIO`>> -- if an IO error occurred when processing a command.
+| <<type_InternalSymmetricCrypto,`InternalSymmetricCrypto`>> -- if an internal error occurred. +
+  <<type_InternalSymmetricCryptoCommunication,`InternalSymmetricCryptoCommunication`>> -- if an IO error occurred when processing a command.
 |===
 
 [[op_SymmetricCryptoCardTransactionManagerSpi_generateTerminalSessionMac]]
@@ -870,8 +883,8 @@ Every operation MUST raise either `SymmetricCrypto` (internal error) or `Symmetr
 | Returns        | A non-empty `ByteArray` containing the terminal session MAC.
 | Pre-conditions | None.
 | Errors
-| <<type_SymmetricCrypto,`SymmetricCrypto`>> -- if an internal error occurred. +
-  <<type_SymmetricCryptoIO,`SymmetricCryptoIO`>> -- if an IO error occurred when processing a command.
+| <<type_InternalSymmetricCrypto,`InternalSymmetricCrypto`>> -- if an internal error occurred. +
+  <<type_InternalSymmetricCryptoCommunication,`InternalSymmetricCryptoCommunication`>> -- if an IO error occurred when processing a command.
 |===
 
 [[op_SymmetricCryptoCardTransactionManagerSpi_initTerminalSecureSessionContext]]
@@ -885,8 +898,8 @@ Every operation MUST raise either `SymmetricCrypto` (internal error) or `Symmetr
 | Returns        | The non-empty terminal challenge.
 | Pre-conditions | None.
 | Errors
-| <<type_SymmetricCrypto,`SymmetricCrypto`>> -- if an internal error occurred. +
-  <<type_SymmetricCryptoIO,`SymmetricCryptoIO`>> -- if an IO error occurred when processing a command.
+| <<type_InternalSymmetricCrypto,`InternalSymmetricCrypto`>> -- if an internal error occurred. +
+  <<type_InternalSymmetricCryptoCommunication,`InternalSymmetricCryptoCommunication`>> -- if an IO error occurred when processing a command.
 |===
 
 [[op_SymmetricCryptoCardTransactionManagerSpi_initTerminalSessionMac]]
@@ -908,8 +921,8 @@ Every operation MUST raise either `SymmetricCrypto` (internal error) or `Symmetr
   `kvc` -- the card KVC.
 | Pre-conditions | *Argument* -- every parameter is non-`null`.
 | Errors
-| <<type_SymmetricCrypto,`SymmetricCrypto`>> -- if an internal error occurred. +
-  <<type_SymmetricCryptoIO,`SymmetricCryptoIO`>> -- if an IO error occurred when processing a command.
+| <<type_InternalSymmetricCrypto,`InternalSymmetricCrypto`>> -- if an internal error occurred. +
+  <<type_InternalSymmetricCryptoCommunication,`InternalSymmetricCryptoCommunication`>> -- if an IO error occurred when processing a command.
 |===
 
 [[op_SymmetricCryptoCardTransactionManagerSpi_isCardSessionMacValid]]
@@ -924,8 +937,8 @@ Every operation MUST raise either `SymmetricCrypto` (internal error) or `Symmetr
 | Returns        | `true` if the card session MAC is validated, `false` otherwise.
 | Pre-conditions | *Argument* -- every parameter is non-`null`.
 | Errors
-| <<type_SymmetricCrypto,`SymmetricCrypto`>> -- if an internal error occurred. +
-  <<type_SymmetricCryptoIO,`SymmetricCryptoIO`>> -- if an IO error occurred when processing a command.
+| <<type_InternalSymmetricCrypto,`InternalSymmetricCrypto`>> -- if an internal error occurred. +
+  <<type_InternalSymmetricCryptoCommunication,`InternalSymmetricCryptoCommunication`>> -- if an IO error occurred when processing a command.
 |===
 
 [[op_SymmetricCryptoCardTransactionManagerSpi_isCardSvMacValid]]
@@ -940,8 +953,8 @@ Every operation MUST raise either `SymmetricCrypto` (internal error) or `Symmetr
 | Returns        | `true` if the card SV MAC is validated, `false` otherwise.
 | Pre-conditions | *Argument* -- every parameter is non-`null`.
 | Errors
-| <<type_SymmetricCrypto,`SymmetricCrypto`>> -- if an internal error occurred. +
-  <<type_SymmetricCryptoIO,`SymmetricCryptoIO`>> -- if an IO error occurred when processing a command.
+| <<type_InternalSymmetricCrypto,`InternalSymmetricCrypto`>> -- if an internal error occurred. +
+  <<type_InternalSymmetricCryptoCommunication,`InternalSymmetricCryptoCommunication`>> -- if an IO error occurred when processing a command.
 |===
 
 [[op_SymmetricCryptoCardTransactionManagerSpi_synchronize]]
@@ -954,8 +967,8 @@ Every operation MUST raise either `SymmetricCrypto` (internal error) or `Symmetr
 | Description    | Synchronizes data of the associated card transaction crypto extension if needed.
 | Pre-conditions | None.
 | Errors
-| <<type_SymmetricCrypto,`SymmetricCrypto`>> -- if an internal error occurred. +
-  <<type_SymmetricCryptoIO,`SymmetricCryptoIO`>> -- if an IO error occurred when processing a command.
+| <<type_InternalSymmetricCrypto,`InternalSymmetricCrypto`>> -- if an internal error occurred. +
+  <<type_InternalSymmetricCryptoCommunication,`InternalSymmetricCryptoCommunication`>> -- if an IO error occurred when processing a command.
 |===
 
 [[op_SymmetricCryptoCardTransactionManagerSpi_updateTerminalSessionMac]]
@@ -973,8 +986,8 @@ Every operation MUST raise either `SymmetricCrypto` (internal error) or `Symmetr
 | Returns        | `null` if the encryption is not active; the non-empty ciphered or deciphered command data otherwise.
 | Pre-conditions | *Argument* -- every parameter is non-`null`.
 | Errors
-| <<type_SymmetricCrypto,`SymmetricCrypto`>> -- if an internal error occurred. +
-  <<type_SymmetricCryptoIO,`SymmetricCryptoIO`>> -- if an IO error occurred when processing a command.
+| <<type_InternalSymmetricCrypto,`InternalSymmetricCrypto`>> -- if an internal error occurred. +
+  <<type_InternalSymmetricCryptoCommunication,`InternalSymmetricCryptoCommunication`>> -- if an IO error occurred when processing a command.
 |===
 
 [[sec_errors]]
@@ -1003,24 +1016,24 @@ Card API (<<ref_cna_tcc,CNA-TCC-API>>). They do not extend the error hierarchy t
 applications, and MUST NOT reach such an application: an implementation that reports such a condition to the
 application MUST report it as an error of that hierarchy, carrying this error as `cause`.
 
-[[type_SymmetricCrypto]]
-==== Symmetric Crypto
+[[type_InternalSymmetricCrypto]]
+==== Internal Symmetric Crypto
 
 [cols="^.^1h,.^5", grid=rows, frame=all]
 |===
-| Name       | `SymmetricCrypto`
+| Name       | `InternalSymmetricCrypto`
 | Kind       | Error
 | Namespace  | `calypso.crypto.symmetric`
 | Since      | 0.1
 | Purpose    | Indicates that an internal error occurred when processing a command.
 |===
 
-[[type_SymmetricCryptoIO]]
-==== Symmetric Crypto IO
+[[type_InternalSymmetricCryptoCommunication]]
+==== Internal Symmetric Crypto Communication
 
 [cols="^.^1h,.^5", grid=rows, frame=all]
 |===
-| Name       | `SymmetricCryptoIO`
+| Name       | `InternalSymmetricCryptoCommunication`
 | Kind       | Error
 | Namespace  | `calypso.crypto.symmetric`
 | Since      | 0.1
